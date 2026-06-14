@@ -1,0 +1,44 @@
+<div class="map-container">
+    <!-- Map -->
+    <div id="map" class="map"></div>
+
+    <!-- Legend -->
+    <div class="legend">
+        <h4 class="legend-title">Activity Types</h4>
+        <div class="legend-items">
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #3B82F6;"></span>
+                <span class="legend-label">Sightseeing</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #F97316;"></span>
+                <span class="legend-label">Food</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #10B981;"></span>
+                <span class="legend-label">Travel</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #A855F7;"></span>
+                <span class="legend-label">Shopping</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #EF4444;"></span>
+                <span class="legend-label">Lodging</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #14B8A6;"></span>
+                <span class="legend-label">Nature</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #8B5CF6;"></span>
+                <span class="legend-label">Relaxation</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- No activities message -->
+    <div *ngIf="filteredActivities.length === 0" class="no-activities">
+        <p>No activities with location data for Day {{ selectedDay }}</p>
+    </div>
+</div>

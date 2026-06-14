@@ -1,0 +1,147 @@
+<div class="space-y-8 animate-fade-in-up">
+    <!-- Summary Section -->
+    <div class="bg-white p-8 rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100">
+        <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center">
+            <span class="bg-indigo-50 p-2 rounded-lg mr-3 text-indigo-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                    </path>
+                </svg>
+            </span>
+            Balance Summary
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div *ngFor="let balance of getBalances()"
+                class="p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                [ngClass]="{
+                 'bg-emerald-50/50 border-emerald-100 text-emerald-900': balance.amount > 0,
+                 'bg-rose-50/50 border-rose-100 text-rose-900': balance.amount < 0,
+                 'bg-slate-50 border-slate-100 text-slate-700': balance.amount === 0
+               }">
+                <div class="flex justify-between items-start mb-2">
+                    <p class="text-sm font-bold uppercase tracking-wider opacity-70">{{ balance.name }}</p>
+                    <span class="text-xs font-bold px-2 py-1 rounded-full" [ngClass]="{
+                        'bg-emerald-100 text-emerald-700': balance.amount > 0,
+                        'bg-rose-100 text-rose-700': balance.amount < 0,
+                        'bg-slate-200 text-slate-600': balance.amount === 0
+                    }">
+                        {{ balance.amount > 0 ? 'Gets back' : (balance.amount < 0 ? 'Owes' : 'Settled' ) }} </span>
+                </div>
+                <p class="text-3xl font-extrabold tracking-tight">
+                    {{ Math.abs(balance.amount) | currency }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Actions -->
+    <div class="flex justify-between items-center">
+        <h3 class="text-xl font-bold text-slate-900 tracking-tight">Transactions</h3>
+        <button (click)="showAddExpense = true"
+            class="group relative inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-900/20 transition-all hover:-translate-y-0.5">
+            <span class="relative flex items-center">
+                <svg class="mr-2 h-4 w-4 text-indigo-100 group-hover:text-white transition-colors"
+                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add Expense
+            </span>
+        </button>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div *ngIf="showAddExpense" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" aria-hidden="true"
+                (click)="showAddExpense = false"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div
+                class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-slate-100">
+                <app-add-expense [tripId]="tripId" [expenseToEdit]="selectedExpense"
+                    (close)="closeModal()"></app-add-expense>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expenses List -->
+    <div class="space-y-4">
+        <div *ngFor="let expense of expenses()"
+            class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-indigo-100 transition-all group">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-4">
+                    <div
+                        class="h-12 w-12 rounded-xl bg-slate-50 flex items-center justify-center border border-slate-100 group-hover:bg-indigo-50 group-hover:border-indigo-100 transition-colors">
+                        <span class="text-2xl">🧾</span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 group-hover:text-indigo-900 transition-colors">{{
+                            expense.description }}</h4>
+                        <div class="flex items-center text-sm text-slate-500 mt-1">
+                            <span class="font-medium text-slate-700 mr-1">
+                                <span *ngIf="expense.payerDetails && expense.payerDetails.length > 0">
+                                    {{ expense.payerDetails[0].userName }} paid
+                                </span>
+                            </span>
+                            <span class="mx-1.5 text-slate-300">•</span>
+                            <span>{{ expense.date | date:'mediumDate' }}</span>
+                        </div>
+
+                        <!-- Splits condensed -->
+                        <div class="mt-3 flex items-center flex-wrap gap-2">
+                            <span *ngFor="let split of expense.splits | slice:0:3"
+                                class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-50 text-slate-600 border border-slate-100">
+                                {{ split.userName }}
+                            </span>
+                            <span *ngIf="expense.splits.length > 3" class="text-xs text-slate-400 font-medium">+{{
+                                expense.splits.length - 3 }} more</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <div class="text-xl font-bold text-slate-900 mb-2">{{ expense.amount | currency }}</div>
+                    <div
+                        class="flex items-center justify-end space-x-1 opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-2 group-hover:translate-x-0">
+                        <button (click)="editExpense(expense)"
+                            class="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors" title="Edit">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                                </path>
+                            </svg>
+                        </button>
+                        <button (click)="deleteExpense(expense.id)"
+                            class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Delete">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="expenses().length === 0"
+            class="text-center py-20 bg-slate-50/50 rounded-[2.5rem] border-2 border-dashed border-slate-200 group hover:border-indigo-200 transition-colors">
+            <div
+                class="inline-flex items-center justify-center p-6 bg-white rounded-3xl mb-6 shadow-xl shadow-slate-200/50 group-hover:scale-110 transition-transform duration-300">
+                <span class="text-4xl">💸</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">No expenses yet</h3>
+            <p class="text-slate-500 mb-8 max-w-sm mx-auto">Track who paid for what and settle up easily.</p>
+            <button (click)="showAddExpense = true"
+                class="inline-flex items-center px-6 py-3 border border-transparent text-sm font-bold rounded-xl text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                <svg class="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add First Expense
+            </button>
+        </div>
+    </div>
+</div>

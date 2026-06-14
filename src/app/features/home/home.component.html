@@ -1,0 +1,650 @@
+<div class="bg-white font-sans">
+    <!-- Hero Section -->
+    <div
+        class="relative isolate overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 pb-16 pt-14 sm:pb-20">
+        <div class="absolute inset-0 -z-10 overflow-hidden">
+            <svg class="absolute left-[max(50%,25rem)] top-0 h-[64rem] w-[128rem] -translate-x-1/2 stroke-indigo-200 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]"
+                aria-hidden="true">
+                <defs>
+                    <pattern id="e813992c-7d03-4cc4-a2bd-151760b470a0" width="200" height="200" x="50%" y="-1"
+                        patternUnits="userSpaceOnUse">
+                        <path d="M100 200V.5M.5 .5H200" fill="none" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" stroke-width="0" fill="url(#e813992c-7d03-4cc4-a2bd-151760b470a0)" />
+            </svg>
+        </div>
+
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+                <div class="hidden sm:mb-8 sm:flex sm:justify-center">
+                    <div
+                        class="relative rounded-full px-4 py-1.5 text-sm leading-6 text-indigo-700 ring-1 ring-indigo-600/20 hover:ring-indigo-600/30 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:scale-105">
+                        ✨ Powered by AI • Plan smarter, travel better
+                    </div>
+                </div>
+                <div class="text-center">
+                    <h1
+                        class="text-5xl font-bold tracking-tight text-gray-900 sm:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
+                        Your Journey Starts Here
+                    </h1>
+                    <p class="mt-6 text-lg leading-8 text-gray-600 max-w-2xl mx-auto">
+                        Plan unforgettable trips with AI-powered itineraries, interactive maps, and smart scheduling.
+                        From weekend getaways to world adventures - we've got you covered.
+                    </p>
+                    <div class="mt-10 flex items-center justify-center gap-x-6 flex-wrap">
+                        <a routerLink="/ai-planner"
+                            class="group relative rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-purple-600/30 hover:from-purple-500 hover:to-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 transition-all duration-300 hover:scale-105 flex items-center gap-2">
+                            <span
+                                class="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full blur opacity-30 group-hover:opacity-50 transition"></span>
+                            <span class="relative flex items-center gap-2">
+                                ✨ Try AI Trip Planner
+                                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a routerLink="/dashboard"
+                            class="rounded-full bg-white px-8 py-4 text-base font-semibold text-indigo-600 shadow-md hover:bg-indigo-50 border-2 border-indigo-100 hover:border-indigo-200 transition-all duration-300 hover:scale-105">
+                            View Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="relative isolate -mt-12 sm:-mt-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mx-auto max-w-2xl lg:max-w-none">
+                <dl
+                    class="mt-16 grid grid-cols-1 gap-0.5 overflow-hidden rounded-2xl text-center sm:grid-cols-4 shadow-2xl">
+                    <div
+                        class="flex flex-col bg-gradient-to-br from-indigo-500 to-purple-600 p-8 hover:from-indigo-600 hover:to-purple-700 transition-all duration-300 group">
+                        <dt class="text-sm font-semibold leading-6 text-indigo-100">AI-Generated Trips</dt>
+                        <dd
+                            class="order-first text-4xl font-bold tracking-tight text-white group-hover:scale-110 transition-transform">
+                            45k+</dd>
+                    </div>
+                    <div
+                        class="flex flex-col bg-gradient-to-br from-purple-500 to-pink-600 p-8 hover:from-purple-600 hover:to-pink-700 transition-all duration-300 group">
+                        <dt class="text-sm font-semibold leading-6 text-purple-100">Happy Travelers</dt>
+                        <dd
+                            class="order-first text-4xl font-bold tracking-tight text-white group-hover:scale-110 transition-transform">
+                            12k+</dd>
+                    </div>
+                    <div
+                        class="flex flex-col bg-gradient-to-br from-pink-500 to-rose-600 p-8 hover:from-pink-600 hover:to-rose-700 transition-all duration-300 group">
+                        <dt class="text-sm font-semibold leading-6 text-pink-100">Destinations</dt>
+                        <dd
+                            class="order-first text-4xl font-bold tracking-tight text-white group-hover:scale-110 transition-transform">
+                            195+</dd>
+                    </div>
+                    <div
+                        class="flex flex-col bg-gradient-to-br from-rose-500 to-orange-600 p-8 hover:from-rose-600 hover:to-orange-700 transition-all duration-300 group">
+                        <dt class="text-sm font-semibold leading-6 text-rose-100">5-Star Reviews</dt>
+                        <dd
+                            class="order-first text-4xl font-bold tracking-tight text-white group-hover:scale-110 transition-transform">
+                            98%</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="mx-auto max-w-7xl px-6 lg:px-8 py-24 sm:py-32">
+        <div class="mx-auto max-w-2xl text-center">
+            <h2 class="text-base font-semibold leading-7 text-indigo-600">Simple Process</h2>
+            <p class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">How It Works</p>
+            <p class="mt-6 text-lg leading-8 text-gray-600">
+                From idea to itinerary in minutes. Our AI-powered platform makes trip planning effortless.
+            </p>
+        </div>
+
+        <!-- Visual Workflow Diagram -->
+        <div class="mx-auto mt-12 max-w-5xl">
+            <svg class="w-full h-auto" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#8B5CF6" />
+                        <stop offset="100%" stop-color="#3B82F6" />
+                    </linearGradient>
+                    <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#EC4899" />
+                        <stop offset="100%" stop-color="#8B5CF6" />
+                    </linearGradient>
+                    <linearGradient id="grad3" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#3B82F6" />
+                        <stop offset="100%" stop-color="#06B6D4" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Step 1: Input -->
+                <g transform="translate(50, 100)">
+                    <!-- Phone/Device -->
+                    <rect x="0" y="0" width="140" height="200" rx="15" fill="url(#grad1)" fill-opacity="0.1"
+                        stroke="url(#grad1)" stroke-width="3" />
+                    <rect x="10" y="30" width="120" height="150" rx="5" fill="white" />
+
+                    <!-- Form fields -->
+                    <rect x="20" y="40" width="100" height="8" rx="4" fill="#E0E7FF" />
+                    <rect x="20" y="55" width="80" height="8" rx="4" fill="#E0E7FF" />
+                    <rect x="20" y="70" width="90" height="8" rx="4" fill="#E0E7FF" />
+
+                    <!-- Calendar icon -->
+                    <rect x="20" y="90" width="30" height="30" rx="3" fill="url(#grad1)" fill-opacity="0.2" />
+                    <rect x="23" y="95" width="24" height="20" rx="2" fill="white" />
+                    <line x1="27" y1="93" x2="27" y2="98" stroke="url(#grad1)" stroke-width="2" />
+                    <line x1="43" y1="93" x2="43" y2="98" stroke="url(#grad1)" stroke-width="2" />
+
+                    <!-- Budget icon -->
+                    <circle cx="80" cy="105" r="15" fill="url(#grad1)" fill-opacity="0.2" />
+                    <text x="80" y="112" font-size="16" fill="url(#grad1)" text-anchor="middle"
+                        font-weight="bold">$</text>
+
+                    <!-- Submit button -->
+                    <rect x="20" y="150" width="100" height="20" rx="10" fill="url(#grad1)" />
+                    <text x="70" y="164" font-size="10" fill="white" text-anchor="middle" font-weight="bold">Generate
+                        Trip</text>
+
+                    <!-- Label -->
+                    <text x="70" y="230" font-size="16" fill="#4B5563" text-anchor="middle" font-weight="600">1. Enter
+                        Details</text>
+                    <text x="70" y="250" font-size="12" fill="#9CA3AF" text-anchor="middle">Destination, dates,</text>
+                    <text x="70" y="265" font-size="12" fill="#9CA3AF" text-anchor="middle">budget & interests</text>
+                </g>
+
+                <!-- Arrow 1 -->
+                <g transform="translate(220, 190)">
+                    <line x1="0" y1="0" x2="80" y2="0" stroke="url(#grad1)" stroke-width="3" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite" />
+                    </line>
+                    <polygon points="80,0 70,-5 70,5" fill="url(#grad1)" />
+                    <circle cx="40" cy="0" r="3" fill="url(#grad1)">
+                        <animate attributeName="cx" from="0" to="80" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                </g>
+
+                <!-- Step 2: AI Processing -->
+                <g transform="translate(330, 80)">
+                    <!-- AI Brain -->
+                    <circle cx="70" cy="110" r="60" fill="url(#grad2)" fill-opacity="0.1" stroke="url(#grad2)"
+                        stroke-width="3" />
+
+                    <!-- Neural network nodes -->
+                    <circle cx="50" cy="90" r="8" fill="url(#grad2)">
+                        <animate attributeName="r" values="8;10;8" dur="1.5s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="90" cy="90" r="8" fill="url(#grad2)">
+                        <animate attributeName="r" values="8;10;8" dur="1.5s" begin="0.5s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="50" cy="130" r="8" fill="url(#grad2)">
+                        <animate attributeName="r" values="8;10;8" dur="1.5s" begin="1s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="90" cy="130" r="8" fill="url(#grad2)">
+                        <animate attributeName="r" values="8;10;8" dur="1.5s" begin="1.5s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="70" cy="110" r="10" fill="url(#grad2)" />
+
+                    <!-- Connections -->
+                    <line x1="50" y1="90" x2="70" y2="110" stroke="url(#grad2)" stroke-width="2" opacity="0.5" />
+                    <line x1="90" y1="90" x2="70" y2="110" stroke="url(#grad2)" stroke-width="2" opacity="0.5" />
+                    <line x1="50" y1="130" x2="70" y2="110" stroke="url(#grad2)" stroke-width="2" opacity="0.5" />
+                    <line x1="90" y1="130" x2="70" y2="110" stroke="url(#grad2)" stroke-width="2" opacity="0.5" />
+
+                    <!-- Sparkles -->
+                    <circle cx="40" cy="70" r="3" fill="url(#grad2)">
+                        <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="100" cy="75" r="2" fill="url(#grad2)">
+                        <animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.5s"
+                            repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="45" cy="150" r="2.5" fill="url(#grad2)">
+                        <animate attributeName="opacity" values="0;1;0" dur="2s" begin="1s" repeatCount="indefinite" />
+                    </circle>
+
+                    <!-- Label -->
+                    <text x="70" y="210" font-size="16" fill="#4B5563" text-anchor="middle" font-weight="600">2. AI
+                        Magic</text>
+                    <text x="70" y="230" font-size="12" fill="#9CA3AF" text-anchor="middle">Smart algorithms</text>
+                    <text x="70" y="245" font-size="12" fill="#9CA3AF" text-anchor="middle">create your itinerary</text>
+                </g>
+
+                <!-- Arrow 2 -->
+                <g transform="translate(470, 190)">
+                    <line x1="0" y1="0" x2="80" y2="0" stroke="url(#grad2)" stroke-width="3" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite" />
+                    </line>
+                    <polygon points="80,0 70,-5 70,5" fill="url(#grad2)" />
+                    <circle cx="40" cy="0" r="3" fill="url(#grad2)">
+                        <animate attributeName="cx" from="0" to="80" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                </g>
+
+                <!-- Step 3: Result -->
+                <g transform="translate(580, 90)">
+                    <!-- Document/Itinerary -->
+                    <rect x="0" y="0" width="160" height="210" rx="10" fill="url(#grad3)" fill-opacity="0.1"
+                        stroke="url(#grad3)" stroke-width="3" />
+                    <rect x="10" y="10" width="140" height="190" rx="5" fill="white" />
+
+                    <!-- Header -->
+                    <rect x="20" y="20" width="80" height="12" rx="6" fill="url(#grad3)" />
+                    <text x="20" y="50" font-size="10" fill="#6B7280" font-weight="600">Day 1 - Paris</text>
+
+                    <!-- Activities -->
+                    <g transform="translate(20, 60)">
+                        <!-- Activity 1 -->
+                        <circle cx="5" cy="5" r="4" fill="url(#grad3)" />
+                        <rect x="15" y="2" width="60" height="6" rx="3" fill="#E0E7FF" />
+                        <rect x="80" y="2" width="30" height="6" rx="3" fill="#FEE2E2" />
+
+                        <!-- Activity 2 -->
+                        <circle cx="5" cy="20" r="4" fill="url(#grad3)" />
+                        <rect x="15" y="17" width="50" height="6" rx="3" fill="#E0E7FF" />
+                        <rect x="70" y="17" width="40" height="6" rx="3" fill="#FEE2E2" />
+
+                        <!-- Activity 3 -->
+                        <circle cx="5" cy="35" r="4" fill="url(#grad3)" />
+                        <rect x="15" y="32" width="70" height="6" rx="3" fill="#E0E7FF" />
+                        <rect x="90" y="32" width="20" height="6" rx="3" fill="#FEE2E2" />
+                    </g>
+
+                    <!-- Map preview -->
+                    <rect x="20" y="120" width="120" height="70" rx="5" fill="#F3F4F6" />
+                    <circle cx="50" cy="145" r="8" fill="url(#grad3)" fill-opacity="0.6" />
+                    <circle cx="80" cy="155" r="8" fill="url(#grad3)" fill-opacity="0.6" />
+                    <circle cx="110" cy="165" r="8" fill="url(#grad3)" fill-opacity="0.6" />
+                    <path d="M 50 145 Q 65 150, 80 155 T 110 165" stroke="url(#grad3)" stroke-width="2" fill="none"
+                        stroke-dasharray="3,3" />
+
+                    <!-- Label -->
+                    <text x="80" y="240" font-size="16" fill="#4B5563" text-anchor="middle" font-weight="600">3. Your
+                        Perfect Trip</text>
+                    <text x="80" y="260" font-size="12" fill="#9CA3AF" text-anchor="middle">Customizable
+                        itinerary</text>
+                    <text x="80" y="275" font-size="12" fill="#9CA3AF" text-anchor="middle">with maps & details</text>
+                </g>
+            </svg>
+        </div>
+        <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
+            <dl class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-3">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center text-center group">
+                    <div class="relative mb-6">
+                        <div
+                            class="absolute -inset-4 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full blur-xl opacity-20 group-hover:opacity-30 transition">
+                        </div>
+                        <div
+                            class="relative h-20 w-20 flex items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-3xl font-bold shadow-lg group-hover:scale-110 transition-transform">
+                            1
+                        </div>
+                    </div>
+                    <dt class="text-xl font-semibold leading-7 text-gray-900 mb-2">Tell Us Your Dreams</dt>
+                    <dd class="text-base leading-7 text-gray-600">
+                        Enter your destination, dates, budget, and interests. Our AI understands what you're looking
+                        for.
+                    </dd>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center text-center group">
+                    <div class="relative mb-6">
+                        <div
+                            class="absolute -inset-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full blur-xl opacity-20 group-hover:opacity-30 transition">
+                        </div>
+                        <div
+                            class="relative h-20 w-20 flex items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-600 text-white text-3xl font-bold shadow-lg group-hover:scale-110 transition-transform">
+                            2
+                        </div>
+                    </div>
+                    <dt class="text-xl font-semibold leading-7 text-gray-900 mb-2">AI Creates Your Itinerary</dt>
+                    <dd class="text-base leading-7 text-gray-600">
+                        Watch as AI generates a personalized day-by-day plan with activities, timings, and locations.
+                    </dd>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center text-center group">
+                    <div class="relative mb-6">
+                        <div
+                            class="absolute -inset-4 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full blur-xl opacity-20 group-hover:opacity-30 transition">
+                        </div>
+                        <div
+                            class="relative h-20 w-20 flex items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-rose-600 text-white text-3xl font-bold shadow-lg group-hover:scale-110 transition-transform">
+                            3
+                        </div>
+                    </div>
+                    <dt class="text-xl font-semibold leading-7 text-gray-900 mb-2">Customize & Explore</dt>
+                    <dd class="text-base leading-7 text-gray-600">
+                        Drag-and-drop to reorder, view on interactive maps, and adjust to perfection. Your trip, your
+                        way.
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Features Showcase -->
+    <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mx-auto max-w-2xl text-center">
+                <h2 class="text-base font-semibold leading-7 text-indigo-600">Powerful Features</h2>
+                <p class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">Everything You Need</p>
+                <p class="mt-6 text-lg leading-8 text-gray-600">
+                    Professional-grade tools that make trip planning a breeze.
+                </p>
+            </div>
+            <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
+                <dl class="grid max-w-xl grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3">
+                    <!-- Feature 1 -->
+                    <div
+                        class="flex flex-col bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+                        <dt class="flex items-center gap-x-3 text-lg font-semibold leading-7 text-gray-900 mb-4">
+                            <div
+                                class="h-12 w-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 group-hover:scale-110 transition-transform">
+                                <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                                </svg>
+                            </div>
+                            AI-Powered Planning
+                        </dt>
+                        <dd class="text-base leading-7 text-gray-600">
+                            Let AI create personalized itineraries based on your preferences, budget, and travel style.
+                            Smart suggestions that save hours of research.
+                        </dd>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div
+                        class="flex flex-col bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+                        <dt class="flex items-center gap-x-3 text-lg font-semibold leading-7 text-gray-900 mb-4">
+                            <div
+                                class="h-12 w-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 group-hover:scale-110 transition-transform">
+                                <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
+                            </div>
+                            Interactive Maps
+                        </dt>
+                        <dd class="text-base leading-7 text-gray-600">
+                            Visualize your entire trip on beautiful maps. See routes, distances, and explore nearby
+                            attractions with color-coded markers.
+                        </dd>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div
+                        class="flex flex-col bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+                        <dt class="flex items-center gap-x-3 text-lg font-semibold leading-7 text-gray-900 mb-4">
+                            <div
+                                class="h-12 w-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 group-hover:scale-110 transition-transform">
+                                <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
+                                </svg>
+                            </div>
+                            Drag & Drop Editing
+                        </dt>
+                        <dd class="text-base leading-7 text-gray-600">
+                            Easily reorder activities with intuitive drag-and-drop. Adjust timings, swap days, and
+                            perfect your schedule in seconds.
+                        </dd>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div
+                        class="flex flex-col bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+                        <dt class="flex items-center gap-x-3 text-lg font-semibold leading-7 text-gray-900 mb-4">
+                            <div
+                                class="h-12 w-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-orange-600 group-hover:scale-110 transition-transform">
+                                <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            Smart Scheduling
+                        </dt>
+                        <dd class="text-base leading-7 text-gray-600">
+                            Optimize your day with intelligent time management. Activities are scheduled considering
+                            travel time and opening hours.
+                        </dd>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div
+                        class="flex flex-col bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+                        <dt class="flex items-center gap-x-3 text-lg font-semibold leading-7 text-gray-900 mb-4">
+                            <div
+                                class="h-12 w-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 group-hover:scale-110 transition-transform">
+                                <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            Budget Tracking
+                        </dt>
+                        <dd class="text-base leading-7 text-gray-600">
+                            Set budgets and track expenses across categories. Stay on top of your spending without
+                            compromising on experiences.
+                        </dd>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div
+                        class="flex flex-col bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+                        <dt class="flex items-center gap-x-3 text-lg font-semibold leading-7 text-gray-900 mb-4">
+                            <div
+                                class="h-12 w-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 group-hover:scale-110 transition-transform">
+                                <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                </svg>
+                            </div>
+                            Export & Share
+                        </dt>
+                        <dd class="text-base leading-7 text-gray-600">
+                            Download PDF itineraries, share with travel companions, and access your plans from any
+                            device, anywhere.
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="bg-white py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mx-auto max-w-xl text-center">
+                <h2 class="text-base font-semibold leading-7 text-indigo-600">Testimonials</h2>
+                <p class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+                    Loved by Travelers Worldwide
+                </p>
+            </div>
+            <div class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+                <!-- Testimonial 1 -->
+                <div
+                    class="flex flex-col bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="flex gap-x-1 text-indigo-600 mb-4">
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base leading-7 mb-6">
+                        "This app completely transformed how I plan trips! The AI suggestions were spot-on, and the
+                        drag-and-drop feature made adjustments so easy. Best trip planner I've ever used!"
+                    </p>
+                    <div class="mt-auto flex items-center gap-x-4">
+                        <div
+                            class="h-12 w-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
+                            SM
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Sarah Martinez</p>
+                            <p class="text-sm text-gray-600">Travel Blogger</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div
+                    class="flex flex-col bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="flex gap-x-1 text-purple-600 mb-4">
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base leading-7 mb-6">
+                        "The interactive map view is a game-changer! Being able to see all my activities plotted out
+                        with routes helped me optimize my days perfectly. Saved me hours of planning!"
+                    </p>
+                    <div class="mt-auto flex items-center gap-x-4">
+                        <div
+                            class="h-12 w-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                            JC
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">James Chen</p>
+                            <p class="text-sm text-gray-600">Digital Nomad</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div
+                    class="flex flex-col bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="flex gap-x-1 text-pink-600 mb-4">
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base leading-7 mb-6">
+                        "As a family of five, planning trips was always chaotic. This app made it so simple! Everyone
+                        can see the plan, and the budget tracker keeps us from overspending. Highly recommend!"
+                    </p>
+                    <div class="mt-auto flex items-center gap-x-4">
+                        <div
+                            class="h-12 w-12 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white font-bold text-lg">
+                            EP
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Emily Parker</p>
+                            <p class="text-sm text-gray-600">Family Traveler</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-white">
+        <div class="mx-auto max-w-7xl py-24 sm:px-6 sm:py-32 lg:px-8">
+            <div
+                class="relative isolate overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 px-6 pt-16 shadow-2xl sm:rounded-3xl sm:px-16 md:pt-24 lg:flex lg:gap-x-20 lg:px-24 lg:pt-0">
+                <svg viewBox="0 0 1024 1024"
+                    class="absolute left-1/2 top-1/2 -z-10 h-[64rem] w-[64rem] -translate-y-1/2 [mask-image:radial-gradient(closest-side,white,transparent)] sm:left-full sm:-ml-80 lg:left-1/2 lg:ml-0 lg:-translate-x-1/2 lg:translate-y-0"
+                    aria-hidden="true">
+                    <circle cx="512" cy="512" r="512" fill="url(#gradient)" fill-opacity="0.7" />
+                    <defs>
+                        <radialGradient id="gradient">
+                            <stop stop-color="#fff" stop-opacity="0.3" />
+                            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                </svg>
+                <div class="mx-auto max-w-md text-center lg:mx-0 lg:flex-auto lg:py-32 lg:text-left">
+                    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                        Ready for Your Next Adventure?
+                    </h2>
+                    <p class="mt-6 text-lg leading-8 text-indigo-100">
+                        Join thousands of travelers who plan smarter with AI. Create your first trip in minutes and
+                        discover how easy travel planning can be.
+                    </p>
+                    <div class="mt-10 flex items-center justify-center gap-x-6 lg:justify-start">
+                        <a routerLink="/ai-planner"
+                            class="rounded-full bg-white px-6 py-3 text-base font-semibold text-indigo-600 shadow-lg hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all duration-300 hover:scale-105">
+                            Start Planning Free
+                        </a>
+                        <a routerLink="/dashboard"
+                            class="text-base font-semibold leading-6 text-white hover:text-indigo-100 transition-colors">
+                            View Demo <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="relative mt-16 h-80 lg:mt-8">
+                    <img class="absolute left-0 top-0 w-[57rem] max-w-none rounded-md bg-white/5 ring-1 ring-white/10"
+                        src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1824&q=80"
+                        alt="App screenshot" width="1824" height="1080">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

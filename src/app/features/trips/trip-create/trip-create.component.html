@@ -1,0 +1,65 @@
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+        <div class="mb-8">
+            <h1 class="text-2xl font-bold text-gray-900">{{ isEditMode ? 'Edit Trip' : 'Plan a New Adventure' }}</h1>
+            <p class="text-gray-600 mt-1">{{ isEditMode ? 'Update your trip details below.' : 'Fill in the details to
+                start planning your next trip.' }}</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="space-y-6">
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-700">Trip Title</label>
+                <input type="text" id="title" name="title" [(ngModel)]="trip.title" required
+                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-4 py-3 border"
+                    placeholder="e.g., Summer in Italy">
+            </div>
+
+            <div>
+                <label for="destination" class="block text-sm font-medium text-gray-700">Destination</label>
+                <input type="text" id="destination" name="destination" [(ngModel)]="trip.destination" required
+                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-4 py-3 border"
+                    placeholder="e.g., Rome, Italy">
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                    <label for="startDate" class="block text-sm font-medium text-gray-700">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" [(ngModel)]="trip.startDate" required
+                        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-4 py-3 border">
+                </div>
+
+                <div>
+                    <label for="endDate" class="block text-sm font-medium text-gray-700">End Date</label>
+                    <input type="date" id="endDate" name="endDate" [(ngModel)]="trip.endDate" required
+                        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-4 py-3 border">
+                </div>
+            </div>
+
+            <div>
+                <label for="budget" class="block text-sm font-medium text-gray-700">Estimated Budget ($)</label>
+                <input type="number" id="budget" name="budget" [(ngModel)]="trip.budget"
+                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-4 py-3 border"
+                    placeholder="0.00">
+            </div>
+
+            <div>
+                <label for="imageUrl" class="block text-sm font-medium text-gray-700">Cover Image URL</label>
+                <input type="url" id="imageUrl" name="imageUrl" [(ngModel)]="trip.imageUrl"
+                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-4 py-3 border"
+                    placeholder="https://...">
+                <p class="mt-1 text-xs text-gray-500">Paste a URL for the trip cover image.</p>
+            </div>
+
+            <div class="pt-4 flex justify-end space-x-3">
+                <button type="button" (click)="onCancel()"
+                    class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Cancel
+                </button>
+                <button type="submit"
+                    class="px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    {{ isEditMode ? 'Update Trip' : 'Create Trip' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

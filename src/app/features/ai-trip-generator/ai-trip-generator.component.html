@@ -1,0 +1,246 @@
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">AI Trip Planner ✨</h1>
+            <p class="text-lg text-gray-600">Let AI create your perfect itinerary in seconds</p>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8" *ngIf="!generatedTrip">
+            <form (ngSubmit)="generateTrip()" class="space-y-6">
+                <!-- Destination -->
+                <!-- Destinations -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Where do you want to go?</label>
+                    <div class="space-y-3">
+                        <div *ngFor="let dest of request.destinationDetails; let i = index; trackBy: trackByFn"
+                            class="flex gap-2 relative items-start">
+                            <div class="flex-1 relative">
+                                <input type="text" [(ngModel)]="request.destinationDetails![i].name"
+                                    [name]="'destination-' + i" required placeholder="e.g., Paris, Tokyo, New York"
+                                    (input)="onDestinationInput(i, request.destinationDetails![i].name)"
+                                    autocomplete="off"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+
+                                <!-- Autocomplete Dropdown -->
+                                <ul *ngIf="activeDestinationIndex === i && filteredDestinations.length > 0"
+                                    class="absolute z-10 w-full bg-white shadow-lg max-h-60 rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm mt-1"
+                                    appClickOutside (clickOutside)="closeSuggestions()">
+                                    <li *ngFor="let option of filteredDestinations"
+                                        (click)="selectDestination(i, option)"
+                                        class="text-gray-900 cursor-default select-none relative py-2 pl-3 pr-9 hover:bg-indigo-50 cursor-pointer">
+                                        <span class="font-normal block truncate">{{ option }}</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Days Input -->
+                            <div class="w-24">
+                                <input type="number" [(ngModel)]="request.destinationDetails![i].days"
+                                    [name]="'days-' + i" min="1" placeholder="Days"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+                            </div>
+
+                            <button *ngIf="request.destinationDetails!.length > 1" type="button"
+                                (click)="removeDestination(i)"
+                                class="px-3 py-3 text-red-600 hover:bg-red-50 rounded-lg border border-red-200 transition-colors h-[50px] flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" (click)="addDestination()"
+                        class="mt-3 text-sm text-indigo-600 font-medium hover:text-indigo-800 flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        Add another destination
+                    </button>
+                </div>
+
+                <!-- Dates -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
+                        <input type="date" [(ngModel)]="request.startDate" name="startDate" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">End Date</label>
+                        <input type="date" [(ngModel)]="request.endDate" name="endDate" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+                    </div>
+                </div>
+
+                <!-- Budget -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Budget Level</label>
+                    <select [(ngModel)]="request.budget" name="budget"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <option value="budget">Budget-Friendly</option>
+                        <option value="mid-range">Mid-Range</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+
+                <!-- Interests -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-3">What are you interested in?</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <button *ngFor="let interest of availableInterests" type="button"
+                            (click)="toggleInterest(interest.value)" [class]="isInterestSelected(interest.value) 
+                ? 'bg-indigo-600 text-white border-indigo-600' 
+                : 'bg-white text-gray-700 border-gray-300 hover:border-indigo-500'"
+                            class="px-4 py-2 border-2 rounded-lg font-medium transition-all duration-200">
+                            {{ interest.label }}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mock Mode Toggle -->
+                <div class="border-t border-gray-200 pt-6">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" [(ngModel)]="request.useMockData" name="useMockData"
+                            class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 h-5 w-5" />
+                        <span class="ml-3 text-sm">
+                            <span class="font-medium text-gray-700">Use Mock Data</span>
+                            <span class="text-gray-500 block">Generate sample trip without using AI (saves API
+                                quota)</span>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                    [disabled]="loading || !hasValidDestinations || !request.startDate || !request.endDate"
+                    class="w-full bg-indigo-600 text-white py-4 px-6 rounded-lg font-semibold text-lg hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center">
+                    <span *ngIf="!loading">Generate My Trip 🚀</span>
+                    <span *ngIf="loading" class="flex items-center">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg"
+                            fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating your perfect trip...
+                    </span>
+                </button>
+            </form>
+
+            <!-- Error Message -->
+            <div *ngIf="error" class="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+                <p class="text-red-800">{{ error }}</p>
+            </div>
+        </div>
+
+        <!-- Generated Trip -->
+        <div *ngIf="generatedTrip" class="bg-white rounded-lg shadow-lg p-8">
+            <!-- Trip Header -->
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-3">{{ generatedTrip.tripTitle }}</h2>
+                <p class="text-lg text-gray-600">{{ generatedTrip.description }}</p>
+            </div>
+
+            <!-- Itinerary -->
+            <div class="space-y-6">
+                <div *ngFor="let day of generatedTrip.itinerary" class="border-l-4 border-indigo-600 pl-6 pb-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Day {{ day.dayNumber }}: {{ day.title }}</h3>
+                    <p class="text-sm text-gray-500 mb-4">{{ day.date }}</p>
+
+                    <div class="space-y-4">
+                        <div *ngFor="let activity of day.activities; let activityIndex = index"
+                            class="bg-gray-50 rounded-lg p-4">
+                            <!-- View Mode -->
+                            <div *ngIf="!isEditing(day.dayNumber - 1, activityIndex)" class="flex items-start">
+                                <span
+                                    class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded mr-3">
+                                    {{ activity.time }}
+                                </span>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">{{ activity.name }}</h4>
+                                    <p class="text-sm text-gray-600 mt-1">{{ activity.description }}</p>
+                                    <p class="text-sm text-gray-500 mt-1">📍 {{ activity.location }}</p>
+                                </div>
+                                <div class="flex gap-2 ml-4">
+                                    <button (click)="startEditActivity(day.dayNumber - 1, activityIndex)"
+                                        class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                                        Edit
+                                    </button>
+                                    <button (click)="removeActivity(day.dayNumber - 1, activityIndex)"
+                                        class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Edit Mode -->
+                            <div *ngIf="isEditing(day.dayNumber - 1, activityIndex)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">Time</label>
+                                    <input type="text" [(ngModel)]="editedActivity.time"
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">Activity Name</label>
+                                    <input type="text" [(ngModel)]="editedActivity.name"
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">Description</label>
+                                    <textarea [(ngModel)]="editedActivity.description" rows="2"
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">Location</label>
+                                    <input type="text" [(ngModel)]="editedActivity.location"
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500" />
+                                </div>
+                                <div class="flex gap-2 justify-end">
+                                    <button (click)="saveEditActivity()"
+                                        class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700">
+                                        Save
+                                    </button>
+                                    <button (click)="cancelEditActivity()"
+                                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-300">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 flex gap-4">
+                <button (click)="saveTrip()" [disabled]="saving"
+                    class="flex-1 bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200">
+                    <span *ngIf="!saving">💾 Save This Trip</span>
+                    <span *ngIf="saving">Saving...</span>
+                </button>
+                <button (click)="generatedTrip = null" [disabled]="saving"
+                    class="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-300 disabled:bg-gray-100 disabled:cursor-not-allowed transition-colors duration-200">
+                    Generate Another
+                </button>
+            </div>
+
+            <!-- Error Message -->
+            <div *ngIf="error" class="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+                <p class="text-red-800">{{ error }}</p>
+            </div>
+        </div>
+
+        <!-- Back Link -->
+        <div class="text-center mt-8">
+            <a routerLink="/dashboard" class="text-indigo-600 hover:text-indigo-800 font-medium">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
